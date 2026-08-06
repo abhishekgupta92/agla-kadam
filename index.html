@@ -1,0 +1,1481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agla Kadam — The Next Step</title>
+<style>
+  :root{
+    color-scheme: light;
+    --bg: #F1EFE6;
+    --bg-plane: #EAE7DA;
+    --surface: #FBFAF4;
+    --surface-2: #FFFFFF;
+    --ink: #1E2420;
+    --ink-2: #52544C;
+    --muted: #8B8C82;
+    --accent: #A8681A;
+    --accent-strong: #8A5313;
+    --accent-tint: #A8681A1a;
+    --pine: #2F6E5B;
+    --pine-tint: #2F6E5B1a;
+    --line: rgba(30,36,32,0.13);
+    --border: rgba(30,36,32,0.16);
+    --shadow: 0 1px 2px rgba(30,24,10,0.06), 0 8px 24px -12px rgba(30,24,10,0.18);
+    --chart-surface: #fcfcfb;
+    --chart-ink: #0b0b0b;
+    --chart-ink-2: #52514e;
+    --chart-muted: #898781;
+    --chart-grid: #e1e0d9;
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --bg: #14180F;
+      --bg-plane: #0F120C;
+      --surface: #1B2117;
+      --surface-2: #212819;
+      --ink: #ECE7D8;
+      --ink-2: #BEC0B0;
+      --muted: #8B9080;
+      --accent: #E3A94A;
+      --accent-strong: #F0BD6C;
+      --accent-tint: #E3A94A22;
+      --pine: #5FBF9F;
+      --pine-tint: #5FBF9F22;
+      --line: rgba(236,231,216,0.13);
+      --border: rgba(236,231,216,0.17);
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px -12px rgba(0,0,0,0.5);
+      --chart-surface: #1a1a19;
+      --chart-ink: #ffffff;
+      --chart-ink-2: #c3c2b7;
+      --chart-muted: #898781;
+      --chart-grid: #2c2c2a;
+      --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg: #14180F; --bg-plane: #0F120C; --surface: #1B2117; --surface-2: #212819;
+    --ink: #ECE7D8; --ink-2: #BEC0B0; --muted: #8B9080;
+    --accent: #E3A94A; --accent-strong: #F0BD6C; --accent-tint: #E3A94A22;
+    --pine: #5FBF9F; --pine-tint: #5FBF9F22;
+    --line: rgba(236,231,216,0.13); --border: rgba(236,231,216,0.17);
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px -12px rgba(0,0,0,0.5);
+    --chart-surface: #1a1a19; --chart-ink:#ffffff; --chart-ink-2:#c3c2b7; --chart-muted:#898781; --chart-grid:#2c2c2a;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --bg: #F1EFE6; --bg-plane:#EAE7DA; --surface:#FBFAF4; --surface-2:#FFFFFF;
+    --ink:#1E2420; --ink-2:#52544C; --muted:#8B8C82;
+    --accent:#A8681A; --accent-strong:#8A5313; --accent-tint:#A8681A1a;
+    --pine:#2F6E5B; --pine-tint:#2F6E5B1a;
+    --line: rgba(30,36,32,0.13); --border: rgba(30,36,32,0.16);
+    --shadow: 0 1px 2px rgba(30,24,10,0.06), 0 8px 24px -12px rgba(30,24,10,0.18);
+    --chart-surface:#fcfcfb; --chart-ink:#0b0b0b; --chart-ink-2:#52514e; --chart-muted:#898781; --chart-grid:#e1e0d9;
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg-plane);
+    color: var(--ink);
+    font-family: Seravek, "Gill Sans Nova", "Segoe UI", Calibri, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4{
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600;
+    text-wrap: balance;
+    margin: 0;
+    color: var(--ink);
+  }
+  a{ color: var(--pine); }
+  ::selection{ background: var(--accent-tint); }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  .eyebrow{
+    font-family: Seravek, "Segoe UI", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .prose p{ max-width: 66ch; color: var(--ink-2); margin: 0 0 .85em; }
+  .prose p:last-child{ margin-bottom: 0; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    padding: 4.2rem 1.5rem 3rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  #contour{ position:absolute; inset:0; width:100%; height:100%; opacity:.55; }
+  .hero-inner{ position:relative; max-width: 920px; margin: 0 auto; text-align:center; }
+  .hero .eyebrow{ display:inline-block; margin-bottom: 1rem; }
+  .hero h1{ font-size: clamp(2.4rem, 6vw, 3.6rem); letter-spacing: -0.01em; }
+  .hero .hi-word{ color: var(--accent); font-style: italic; }
+  .hero p.lede{ max-width: 56ch; margin: 1.1rem auto 0; color: var(--ink-2); font-size: 1.08rem; }
+  .hero-stats{ display:flex; gap: 2.2rem; justify-content:center; margin-top: 2.2rem; flex-wrap: wrap; }
+  .hero-stat b{ display:block; font-family:"Iowan Old Style",Georgia,serif; font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+  .hero-stat span{ font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+  .roadmap{ background: var(--bg-plane); padding: 1.6rem clamp(1rem,4vw,3rem) 2.2rem; border-bottom: 1px solid var(--line); }
+  .roadmap h2{ text-align:center; font-size: 1.05rem; color: var(--ink-2); font-family: Seravek, "Segoe UI", sans-serif; font-weight:600; letter-spacing:.02em; margin-bottom: 1rem; }
+  .roadmap svg{ width:100%; height:auto; display:block; }
+  .roadmap .node-label{ font: 600 11px Seravek, "Segoe UI", sans-serif; fill: var(--ink); }
+  .roadmap .node-sub{ font: 10px Seravek, "Segoe UI", sans-serif; fill: var(--muted); }
+  .roadmap .node-circle{ fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+  .roadmap .node-circle:hover{ fill: var(--accent-tint); cursor:pointer; }
+  .roadmap .trail-path{ fill:none; stroke: var(--border); stroke-width: 2; stroke-dasharray: 1 7; stroke-linecap: round; }
+
+  .mini-diagram{ margin-top: 1rem; padding: 1.1rem 1.2rem; background: var(--surface-2); border:1px solid var(--border); border-radius: 12px; }
+  .mini-diagram svg{ width:100%; height:auto; display:block; }
+  .mini-diagram .md-label{ font: 600 11px Seravek, "Segoe UI", sans-serif; fill: var(--ink); }
+  .mini-diagram .md-sub{ font: 10px Seravek, "Segoe UI", sans-serif; fill: var(--ink-2); }
+
+  .wp-banner{
+    background: color-mix(in srgb, var(--wc, var(--pine)) 13%, var(--surface));
+    border:1px solid color-mix(in srgb, var(--wc, var(--pine)) 40%, var(--border));
+    border-radius: 18px; padding: .5rem 1rem; margin-bottom: 1.5rem; overflow:hidden;
+  }
+  .wp-banner svg{ width:100%; height: auto; max-height: 170px; display:block; }
+  .task-icon{ flex:none; width:22px; height:22px; color: var(--wc, var(--pine)); background: color-mix(in srgb, var(--wc, var(--pine)) 16%, transparent); border-radius:7px; padding:2px; }
+  .task-icon svg{ width:100%; height:100%; display:block; }
+  .task-head h3{ display:flex; align-items:center; gap:.55rem; }
+  .waypoint .badge{ border: 2px solid var(--wc, var(--accent)); }
+  .waypoint .badge svg{ color: var(--wc, var(--accent)) !important; }
+  .waypoint .hours-pill{ color: var(--wc, var(--pine)); background: color-mix(in srgb, var(--wc, var(--pine)) 16%, transparent); }
+  .waypoint .task{ border-left: 3px solid color-mix(in srgb, var(--wc, var(--accent)) 55%, var(--border)); }
+  .task ul.list li::marker, .task ol.list li::marker{ color: var(--wc, var(--accent)); font-size: 1.05em; }
+  .task ul.list li, .task ol.list li{ padding-left:.2rem; }
+
+  .theme-toggle{
+    position:absolute; top: 1.2rem; right: 1.2rem;
+    display:flex; gap:.25rem; background: var(--surface); border:1px solid var(--border);
+    border-radius: 999px; padding: .25rem; box-shadow: var(--shadow); z-index:5;
+  }
+  .theme-toggle button{
+    border:none; background:transparent; color: var(--ink-2); padding:.35rem .6rem; border-radius:999px;
+    font-size:.75rem; cursor:pointer; font-family:inherit;
+  }
+  .theme-toggle button.active{ background: var(--accent); color:#fff; }
+
+  /* ---------- Layout ---------- */
+  .layout{ display:grid; grid-template-columns: 250px 1fr; max-width: 1240px; margin: 0 auto; gap: 0; align-items:start; }
+  .trail{
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y:auto;
+    padding: 2.4rem 1rem 2rem 1.6rem; border-right: 1px solid var(--line);
+  }
+  .trail-line{ position:relative; padding-left: 1.4rem; }
+  .trail-line::before{
+    content:""; position:absolute; left: 5px; top: 6px; bottom: 6px; width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--border) 0 4px, transparent 4px 8px);
+  }
+  .trail a{
+    display:block; position:relative; text-decoration:none; padding: .55rem 0 .55rem .6rem;
+    color: var(--ink-2); font-size: .86rem; border-radius: 6px;
+  }
+  .trail a::before{
+    content:""; position:absolute; left:-1.4rem; top: 50%; transform: translateY(-50%);
+    width:11px; height:11px; border-radius:50%; background: var(--surface); border: 2px solid color-mix(in srgb, var(--wc, var(--muted)) 70%, var(--muted));
+  }
+  .trail a b{ display:block; font-weight:600; color: var(--ink); font-size:.92rem; }
+  .trail a small{ color: var(--muted); }
+  .trail a.active::before{ background: var(--wc, var(--accent)); border-color: var(--wc, var(--accent)); }
+  .trail a.active{ background: color-mix(in srgb, var(--wc, var(--accent)) 14%, transparent); }
+  .trail a.active b{ color: var(--wc, var(--accent-strong)); }
+  .trail a:hover{ background: color-mix(in srgb, var(--wc, var(--accent)) 10%, transparent); }
+
+  main{ padding: 0; min-width: 0; }
+  section.waypoint{ padding: 3.4rem clamp(1.2rem, 4vw, 3.4rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+  section.waypoint:nth-of-type(even){ background: var(--bg); }
+
+  .wp-head{ display:flex; gap: 1.1rem; align-items:flex-start; margin-bottom: 1.3rem; }
+  .badge{ flex: none; width: 56px; height:56px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display:flex; align-items:center; justify-content:center; box-shadow: var(--shadow); }
+  .badge svg{ width: 30px; height:30px; }
+  .wp-head h2{ font-size: 1.7rem; margin-top:.15rem; }
+  .wp-head .subtitle{ color: var(--ink-2); font-size: 1rem; margin-top:.15rem; }
+  .hours-pill{
+    display:inline-flex; align-items:center; gap:.3rem; font-size:.74rem; font-weight:600;
+    color: var(--pine); background: var(--pine-tint); padding:.2rem .55rem; border-radius:999px; margin-top:.4rem;
+  }
+
+  .objectives{ margin: 1rem 0 1.6rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  .objectives b{ font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .objectives ol{ margin: .5rem 0 0; padding-left: 1.2rem; color: var(--ink-2); }
+
+  .tasks{ display:flex; flex-direction:column; gap: 1rem; margin-top: 1.6rem; }
+  .task{ background: var(--surface); border:1px solid var(--border); border-radius: 12px; padding: 1.3rem 1.4rem; box-shadow: var(--shadow); }
+  .task-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.6rem; justify-content:space-between; }
+  .task-head h3{ font-size: 1.08rem; font-family: Seravek, "Segoe UI", sans-serif; font-weight: 700; }
+  .meta{ display:flex; gap:.5rem; flex-wrap:wrap; }
+  .chip{ font-size:.72rem; padding:.18rem .55rem; border-radius:999px; border:1px solid var(--border); color: var(--ink-2); white-space:nowrap; }
+  .chip.time{ font-variant-numeric: tabular-nums; }
+  .task .prose{ margin-top:.7rem; }
+  .task ul.list, .task ol.list{ margin:.6rem 0 0; padding-left: 1.15rem; color: var(--ink-2); }
+  .task ul.list li, .task ol.list li{ margin-bottom:.3rem; }
+  .sources{ margin-top:.6rem; display:flex; flex-direction:column; gap:.5rem; }
+  .source-item{ font-size:.92rem; color: var(--ink-2); padding-left: .9rem; border-left: 2px solid var(--border); }
+  .source-item b{ color: var(--ink); }
+
+  .submit-chip{
+    margin-top: 1rem; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;
+    padding:.6rem .8rem; background: var(--accent-tint); border:1px dashed var(--accent); border-radius: 10px;
+  }
+  .submit-chip .label{ font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color: var(--accent-strong); font-weight:700; }
+  .submit-chip .topic{ font-size:.88rem; color: var(--ink); font-weight:600; }
+  .submit-chip button{
+    margin-left:auto; border:none; background: var(--accent); color:#fff; font-family:inherit; font-size:.78rem; font-weight:600;
+    padding:.4rem .8rem; border-radius: 999px; cursor:pointer;
+  }
+  .submit-chip button:hover{ background: var(--accent-strong); }
+  .submit-chip.disabled{ opacity: .8; }
+  .submit-chip.slack{ background: var(--surface-2); border-style: solid; border-color: var(--border); }
+
+  .notes{ display:flex; flex-direction:column; gap: .8rem; margin-top: 1.6rem; }
+  .note{ border-left: 3px solid var(--pine); background: var(--pine-tint); padding: .85rem 1rem; border-radius: 0 10px 10px 0; }
+  .note b{ display:block; margin-bottom:.2rem; color: var(--pine); font-size:.85rem; }
+  .note p{ margin:0; color: var(--ink-2); font-size: .93rem; }
+
+  /* ---------- Submission section ---------- */
+  #submit .form-wrap{
+    max-width: 760px; margin: 1.4rem auto 0; background: var(--surface); border:1px solid var(--border);
+    border-radius: 14px; overflow:hidden; box-shadow: var(--shadow);
+  }
+  #submit select{
+    width:100%; font-family:inherit; font-size:.95rem; padding:.7rem .9rem; border:none; border-bottom:1px solid var(--border);
+    background: var(--surface-2); color: var(--ink);
+  }
+  .form-placeholder{ padding: 2.4rem 1.6rem; text-align:center; color: var(--ink-2); }
+  .form-placeholder .big{ font-size:2rem; }
+
+  /* ---------- Dashboard ---------- */
+  .dash-banner{
+    display:flex; gap:.6rem; align-items:center; background: var(--pine-tint); border:1px solid var(--pine);
+    color: var(--pine); padding:.6rem 1rem; border-radius: 10px; font-size:.85rem; margin-bottom: 1.6rem;
+  }
+  .stat-row{ display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 1rem; margin-bottom: 1.8rem; }
+  .stat-tile{ background: var(--chart-surface); border:1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.2rem; }
+  .stat-tile .num{ font-family:"Iowan Old Style",Georgia,serif; font-size: 2rem; color: var(--chart-ink); font-variant-numeric: tabular-nums; }
+  .stat-tile .lbl{ font-size:.76rem; color: var(--chart-muted); text-transform:uppercase; letter-spacing:.05em; margin-top:.15rem; }
+  .chart-card{ background: var(--chart-surface); border:1px solid var(--border); border-radius: 14px; padding: 1.3rem 1.4rem 1rem; margin-bottom: 1.6rem; }
+  .chart-card h4{ font-family: Seravek, "Segoe UI", sans-serif; font-size:.95rem; color: var(--chart-ink); margin-bottom: .9rem; }
+  .bars{ display:flex; flex-direction:column; gap:.55rem; }
+  .bar-row{ display:grid; grid-template-columns: 118px 1fr 34px; align-items:center; gap:.6rem; font-size:.8rem; }
+  .bar-row .name{ color: var(--chart-ink-2); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bar-track{ background: var(--chart-grid); border-radius: 5px; height: 12px; overflow:hidden; }
+  .bar-fill{ height:100%; border-radius:5px; background: var(--s1); }
+  .bar-row .val{ font-variant-numeric: tabular-nums; color: var(--chart-ink); }
+  .legend{ display:flex; gap:1rem; flex-wrap:wrap; margin-top:.8rem; font-size:.76rem; color:var(--chart-ink-2); }
+  .legend span{ display:inline-flex; align-items:center; gap:.35rem; }
+  .legend i{ width:10px; height:10px; border-radius:3px; display:inline-block; }
+  table.data-table{ width:100%; border-collapse: collapse; font-size:.84rem; }
+  table.data-table th{ text-align:left; color: var(--chart-muted); font-weight:600; font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; padding:.5rem .6rem; border-bottom:1px solid var(--chart-grid); }
+  table.data-table td{ padding:.5rem .6rem; border-bottom:1px solid var(--chart-grid); color: var(--chart-ink-2); }
+  table.data-table tr:last-child td{ border-bottom:none; }
+  .table-wrap{ overflow-x:auto; }
+
+  footer{ padding: 2.4rem clamp(1.2rem,4vw,3.4rem); text-align:center; color: var(--muted); font-size:.82rem; background: var(--bg); }
+
+  @media (max-width: 880px){
+    .layout{ grid-template-columns: 1fr; }
+    .trail{ position: static; height:auto; border-right:none; border-bottom:1px solid var(--line); padding: 1rem; overflow-x:auto; }
+    .trail-line{ display:flex; gap: 1.1rem; padding-left:0; white-space:nowrap; }
+    .trail-line::before{ display:none; }
+    .trail a::before{ display:none; }
+    .trail a{ padding:.3rem .2rem; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration: .001ms !important; transition-duration:.001ms !important; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <canvas id="contour"></canvas>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+    <button data-theme-choice="light">Day</button>
+    <button data-theme-choice="dark">Night</button>
+    <button data-theme-choice="auto" class="active">Auto</button>
+  </div>
+  <div class="hero-inner">
+    <span class="eyebrow">अगला कदम · The Next Step</span>
+    <h1>Agla <span class="hi-word">Kadam</span></h1>
+    <p class="lede">Nine weeks of challenges built for campus leaders learning to think, question, decide and build — better, with AI as a companion, never a crutch.</p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</div>
+<div id="roadmap-mount"></div>
+
+<div class="layout">
+  <nav class="trail" aria-label="Bootcamp waypoints">
+    <div class="trail-line" id="trailLine"></div>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<footer>Agla Kadam — built to walk through, one step at a time.</footer>
+
+<script>
+// Agla Kadam — full content model, extracted from "Agla Kadam (Live Doc)"
+const WAYPOINTS = [
+  {
+    id: "ground-zero",
+    marker: "GZ",
+    theme: "reading",
+    title: "Ground Zero",
+    subtitle: "Reading",
+    hours: 10,
+    cadence: "Every week, ongoing",
+    intro: [
+      "One of the crucial skills we're developing for AI is information comprehension — being able to understand information helps you formulate the right questions for AI and process its responses well. That takes diverse exposure to comprehensible material, so this ground-zero stage runs the whole bootcamp: two standing weekly habits, on top of whatever week you're in."
+    ],
+    tasks: [
+      {
+        title: "Task 1 — Read one book, cover to cover",
+        mode: "Individual",
+        hours: 5,
+        cadence: "Every week",
+        body: [
+          "Pick one book for the whole bootcamp and finish it. Browse titles on Goodreads and choose whichever interests you most, then tell your facilitator which book and why.",
+          "Before sleeping, at least 5 times a week, add a summary of what you read to a Google Doc. Use AI to refine the writing — not to write it for you. When you don't understand something, you can ask AI to rephrase it, but don't overuse it: the goal is to build your own comprehension."
+        ],
+        list: [
+          "Atomic Habits", "Sapiens", "The 5 AM Club", "Zero to One",
+          "The Seven Habits of Highly Effective People", "The Courage to be Disliked",
+          "Thinking, Fast & Slow", "Principles (Ray Dalio)", "Nudge (Richard Thaler)",
+          "The Road Less Traveled", "Blink: The Power of Thinking Without Thinking",
+          "Free to Learn (Peter Gray)"
+        ],
+        submission: { topic: "Reading Log — Book Summary", fields: ["Book title", "Why you chose it", "Link to your running summary doc"] }
+      },
+      {
+        title: "Task 2 — Read & discuss 5 articles a week",
+        mode: "Group",
+        hours: 5,
+        cadence: "Every week",
+        body: [
+          "Read and summarize five articles a week — chosen for insight, synthesis and metacognition, not news. Spend 30 minutes reading and 30 minutes discussing each article with your group before adding insights to the shared spreadsheet.",
+          "In your one-hour weekly team meeting, spend the first 30 minutes reading together and the next 30 discussing."
+        ],
+        sources: [
+          { name: "Harvard Business Review (hbr.org)", note: "Use an incognito window (1-article limit otherwise). Reflect: what's your own understanding (not a summary)? How does it change what you're doing — a concrete example of doing better, personally or professionally?" },
+          { name: "1n — Paras Chopra, Founder of Wingify", note: "" },
+          { name: "Cult of Pedagogy blog", note: "What did you understand? How can it help you do things differently in your current role?" },
+          { name: "Digital Inspiration (labnol.org) — Amit Agarwal", note: "Execute what's taught, don't summarize the steps — share what you learned and how it helps (or doesn't, and why)." },
+          { name: "Alfie Kohn's blog", note: "What did you learn that you didn't know? How could you use it to do better right now? What would you add to the article?" },
+          { name: "\"A Right to Warn about Advanced Artificial Intelligence\"", note: "Any other method to reduce AI-growth risk? What do you think of the petitioners' suggestions? How would similar principles look in your own work?" }
+        ],
+        submission: { topic: "Article Reflections (5 / week)", fields: ["Article link", "Source", "Your reflection answers"] }
+      }
+    ],
+    notes: [
+      { title: "Attention to detail", body: "Many people overlook it — a question might specify a description length of 1000–2000 characters, and some ignore the warning and submit outside that range. Attention to detail matters: when it's lacking, it implies someone else needs to constantly check your work. Prioritize detail while keeping a good pace — striking that balance is a skill that develops with time." },
+      { title: "Let AI help you, and not replace you", body: "Use AI to amplify what you want to say, not to hand you pre-written answers. AI is a tool to empower your own voice, not replace it — stay an active thinker, not a passive user feeding a prompt for a packaged response." }
+    ]
+  },
+  {
+    id: "week-1",
+    marker: "W1",
+    theme: "listening",
+    title: "Week 1",
+    subtitle: "Asking the Right Questions · Empathy · Active Listening",
+    hours: 10,
+    intro: [
+      "The key to getting the right answers lies in asking the right questions. We rush to solutions before truly grasping the problem, and even our questions can be leading — \"How much did you like this book?\" already assumes the person enjoyed it. As AAs/CAs/PMs and campus leaders, it's easy to miss real challenges with quick judgments like \"they're probably not interested.\" True understanding comes from asking the right questions with active listening and empathy."
+    ],
+    tasks: [
+      {
+        title: "Phase 1 — Building a strong foundation",
+        mode: "Group",
+        hours: 5,
+        body: [
+          "Invest 1–2 hours per topic across the three themes: asking the right questions, empathy, and active listening. Use whatever medium helps — books, summaries, discussions, videos (e.g. Coursera). Individual research: ~2.5–3 hours.",
+          "Then a group discussion (60–90 min) to solidify understanding, followed by sharing key takeaways in the shared spreadsheet for each concept."
+        ],
+        list: [
+          "Asking the Right Questions — \"The Mom's Test\"",
+          "Empathy — \"Born for Love: Why Empathy Is Essential — and Endangered\"",
+          "Active Listening — \"I Hear You: The Surprisingly Simple Skill Behind Extraordinary Relationships\""
+        ],
+        body2: [
+          "Use an AI reader (e.g. Myreader AI) to dig into a book's key points, or upload any book to an AI engine to go deeper. Also explore \"empathy books\" on Goodreads and Coursera videos for a broader perspective — don't limit yourself to books."
+        ],
+        submission: { topic: "Week 1 — Reflections", fields: ["Your understanding across the 3 topics (~30 min to write)"] }
+      },
+      {
+        title: "Phase 2 — Applying your knowledge",
+        mode: "Individual",
+        hours: 5,
+        body: [
+          "Once you've documented your understanding, run five individual listening sessions — one-on-one interviews that let you go deeper on topics you only touched at the surface. The goal: surface hidden perspectives that weren't there before.",
+          "Each session: 30–45 minutes of active listening and insightful questions, then 15 minutes afterward to document your key takeaways. Complete all five."
+        ],
+        submission: { topic: "Week 1 — Reflections", fields: ["Summary of each listening session (same form as Phase 1)"] }
+      }
+    ]
+  },
+  {
+    id: "week-2",
+    marker: "W2",
+    theme: "mindsets",
+    title: "Week 2",
+    subtitle: "Mindsets",
+    hours: 10,
+    intro: [
+      "Start with an all-hands reflection on Week 1's key learnings and peer feedback, then break out into your groups to discuss further. Keep a notebook and pen with you at all times, without fail, so you can capture reflections properly."
+    ],
+    objectives: [
+      "Understand different types of mindsets and their impacts.",
+      "Learn strategies to cultivate positive mindsets.",
+      "Apply these strategies to personal and professional challenges.",
+      "Reflect on experiences and share insights with peers."
+    ],
+    tasks: [
+      {
+        title: "Phase 1 — Preparation",
+        mode: "Individual + Group",
+        hours: 2,
+        body: [
+          "Spend 90 minutes going through the resources below on your own, then 30 minutes discussing your thoughts with a group.",
+          "Then fill out the form using \"Understanding Mindsets\" as your heading (only one submission). The goal is simply to understand why it's important to cultivate the mindsets you feel you need — not to go deep on every mindset's specifics yet."
+        ],
+        list: [
+          "\"Mindset: The New Psychology of Success\" — Carol Dweck",
+          "TED Talk — Carol Dweck: The power of believing that you can improve",
+          "\"The Seven Habits of Highly Effective People\" — Stephen Covey",
+          "\"The Positive Dog\" — Jon Gordon",
+          "\"Leaders Eat Last\" — Simon Sinek"
+        ],
+        submission: { topic: "Understanding Mindsets", fields: ["One combined reflection — heading: \"Understanding Mindsets\""] }
+      },
+      {
+        title: "Phase 2 — Diving into the mindsets",
+        mode: "Group research",
+        hours: 4.5,
+        body: [
+          "Research each mindset below on your own — use your personal experience to reflect, not just what the text says, and use AI to find examples that connect to your own context. For each mindset, cover two things in your summary: understanding it deeply, and knowing how to cultivate it.",
+          "Roughly 3 hours reading, ~60 minutes discussing in groups, ~30 minutes writing reflections.",
+          "Submit seven forms — one per mindset — so there are seven responses for the seven mindsets. When filling the form, paste the mindset name exactly into the topic field so it's identifiable without a number."
+        ],
+        list: [
+          "Growth vs Fixed Mindset", "Scarcity vs. Abundance Mindset", "Solution vs. Complaining Mindset",
+          "Hero vs. Leadership Mindset", "Empathy vs. Apathy Mindset", "Proactive vs. Reactive Mindset",
+          "Collaborative vs. Competitive Mindset"
+        ],
+        submission: { topic: "Mindset Reflections (submit once per mindset — 7 total)", fields: ["Mindset name (exact)", "Your understanding of the mindset", "Top 3 ways to cultivate it"] }
+      },
+      {
+        title: "Phase 3 — Growth Mindset case study",
+        mode: "Group",
+        hours: 2.5,
+        body: [
+          "Download the Growth Mindset case study document. Each group picks one case study — call dibs in Slack so no two groups pick the same one.",
+          "Hour 1: understand your chosen case study — what the company did, and reflect on what made it compelling both visually and in what it achieved.",
+          "Hour 2: adapt what you learned into a similar case study for your own campus. As a group spanning different campuses, pick one campus to focus on. Spend the first 30 minutes brainstorming the solution and the next 30 preparing a crisp, presentable case study.",
+          "At week's end: a 30-minute all-hands where each group presents in 5 minutes, then everyone votes for another group (no self-votes). The group with the most votes is recognized for the most effective campus mindset strategy."
+        ]
+      }
+    ]
+  },
+  {
+    id: "week-3",
+    marker: "W3",
+    theme: "socratic",
+    title: "Week 3",
+    subtitle: "The Socratic Method of Questioning",
+    hours: 10,
+    intro: [
+      "\"To teach is to learn many times.\" It's easier to learn something than to learn how to explain it simply — helping someone pick up a concept strengthens your own grasp of it. Leaders inspire by example, by moving anecdotes, by explaining why clearly, and by active listening and empathy; helping someone is a chance to strengthen your own leadership style."
+    ],
+    tasks: [
+      {
+        title: "Helping others",
+        mode: "Individual",
+        hours: 1,
+        body: ["Spend an hour helping a peer or junior pick up the bootcamp — share observations from your own journey."],
+        submission: { topic: "Helping Others", fields: ["Who did you help and how?", "How did it help you, if it did? (\"It didn't\" is a fine answer.)"] }
+      },
+      {
+        title: "Phase 1 — Examining our beliefs",
+        mode: "Individual + Group",
+        hours: 4.5,
+        body: [
+          "We hold beliefs — about politics, religion, social issues, happiness, what we owe parents and friends — that often go unchallenged, shaped by past experience. Many limit us until we figure out which ones actually help us move forward. This exercise examines beliefs closely and logically to build objectivity and critical thinking.",
+          "Important note: be honest about how much time you're spending and whether you're meeting the learning goals — this bootcamp is for you. Learning is about attitude and hard work, not shortcuts; if something's unclear, ask in Slack. Think of your learning as a house's foundation: strong and honest, and you won't need anyone checking your work.",
+          "This week, read fewer articles but in more depth, rather than many quickly."
+        ],
+        list: [
+          "Reading 1 (~30 min) — \"How to Question Your Beliefs and Why You Should\" (Ryan Engelstad, Medium)",
+          "Reading 2 (~2 hours) — \"Socratic Questioning in Psychology: Examples and Techniques\" (positivepsychology.com)"
+        ],
+        submission: { topic: "Readings — Understanding", fields: ["What you understood from the two articles"] }
+      },
+      {
+        title: "Discussion time",
+        mode: "Group (3–4 people)",
+        hours: 1,
+        body: ["Question each other's understanding, identify gaps, and reflect on how to go deeper on the topic."],
+        submission: {
+          topic: "Group Discussion",
+          fields: [
+            "What role did your group participants play in the discussion?",
+            "Did co-participants bring out perspectives you missed?",
+            "Did they ask questions (what kind) that helped you go deeper?",
+            "What questions did you ask to help them find their own gaps?",
+            "How could this discussion have been more efficient for you and your team?"
+          ]
+        }
+      },
+      {
+        title: "Reading 2, again",
+        mode: "Individual",
+        hours: 1,
+        body: ["Re-read \"Socratic Questioning in Psychology\" — now with the discussion fresh."],
+        submission: { topic: "Reading 2 — Second Pass", fields: ["What you missed the first time but understand now"] }
+      },
+      {
+        title: "Phase 3, Part I — Fifty questions",
+        mode: "Individual",
+        hours: 1.5,
+        body: [
+          "Ask about 50 questions to peers, colleagues, juniors or seniors — questions that fit the situation and help you learn. On the Agla Kadam dashboard, read what peers have shared and ask deeper questions by commenting on and tagging their reflections.",
+          "This phase is subjective and tough — make sure you hit 50."
+        ],
+        submission: { topic: "Asking Questions", fields: ["Reflection: did your ability to ask deeper questions improve? How will this help you?"] }
+      },
+      {
+        title: "Phase 3, Part II — Challenging your core beliefs",
+        mode: "Trios (you + 2 partners)",
+        hours: 3,
+        body: [
+          "Pick two of your core beliefs. For each, you and two partners take turns: one shares a belief, and all three spend ~20 minutes each (60 min total) asking questions that surface the other side and new perspectives — not to argue, but to understand objectively. Then swap groups and repeat for the second belief.",
+          "You can use AudioPen to record your thoughts before writing the reflection. Become aware of what you believe to be true — about yourself, the world, others, your problems — and challenge it."
+        ],
+        list: [
+          "What is the source?", "Where is the evidence?", "How does the evidence demonstrate that as fact?",
+          "Is it always true in every situation?", "What is a more useful way of thinking about it?", "What do you need to do about it?"
+        ],
+        submission: { topic: "Challenging Your Core Beliefs (submit twice — once per belief)", fields: ["Your original belief", "The questions that challenged it", "What you now understand or appreciate that you couldn't before"] }
+      }
+    ]
+  },
+  {
+    id: "week-4",
+    marker: "W4",
+    theme: "hackathon",
+    title: "Week 4",
+    subtitle: "Reviewing Submissions · Zero to One",
+    hours: 10,
+    intro: [
+      "Reviewing submissions runs on Slack, not the form — spend an hour reviewing two peers' reflections from the Main Tracker and share screenshots to back up your points."
+    ],
+    tasks: [
+      {
+        title: "Reviewing submissions",
+        mode: "Individual",
+        hours: 1,
+        body: ["Post your review of two peers directly in the Slack group, with screenshots."],
+        list: [
+          "Is the peer sharing sufficient personal examples?",
+          "Is there depth, or mostly summary of existing articles?",
+          "What did you like about their sharing?",
+          "Anything for you to learn from it?",
+          "Any improvement since they started — of what kind?",
+          "What does reviewing them make you reflect on in your own submissions?"
+        ],
+        submission: { topic: "Slack only — not a form", fields: [] }
+      },
+      {
+        title: "Zero to One — build an app in 9 hours",
+        mode: "Team of 3–4",
+        hours: 9,
+        body: [
+          "Case study (1 hour): choose and present a problem you think is common on your campus, community, or another demographic — share the link to a doc or PDF.",
+          "Prototyping (60 minutes): use Figma, an AI prototyping tool (e.g. Visily), or even paper turned into a prototype with generative AI. Share the tool you used.",
+          "Application development (7 hours): turn the prototype into a working app using Glide, Google AppSheet, or any low-code/no-code tool you like.",
+          "Everyone on the team submits the same three links to the same form. The challenge: idea to application in 10 hours flat."
+        ],
+        submission: { topic: "Zero to One — Case Study, Prototype & App Links", fields: ["Case study link", "Prototype/UX link", "App link"] }
+      }
+    ]
+  },
+  {
+    id: "week-5",
+    marker: "W5",
+    theme: "relationships",
+    title: "Week 5",
+    subtitle: "Personal Relationships",
+    hours: 10,
+    intro: [
+      "Before you start, offer help to anyone else in the bootcamp who could use a nudge to take their next step — it builds your own leadership.",
+      "This week covers personal relationships broadly, romantic and otherwise: the five love languages, attachment styles, recognizing toxicity, and the importance of consent. Healthy relationships are foundational to personal growth and well-being."
+    ],
+    tasks: [
+      {
+        title: "Understanding the Five Love Languages",
+        hours: 2,
+        body: [
+          "Watch or read an intro to the five love languages: Words of Affirmation, Acts of Service, Receiving Gifts, Quality Time, Physical Touch (30 min). Take the official quiz to find your primary language (30 min). Then reflect (1 hour)."
+        ],
+        list: [
+          "How do you typically express love to others?",
+          "How do you prefer others to express love to you?",
+          "Recall a time your love language mismatched with someone close to you."
+        ],
+        submission: { topic: "Love Languages", fields: ["Your reflections — keyword \"Love Languages\""] }
+      },
+      {
+        title: "Exploring Attachment Styles",
+        hours: 2,
+        body: ["Learn the four attachment styles — Secure, Anxious, Avoidant, Disorganized (30 min). Take an online quiz to identify yours (30 min). Reflect (1 hour)."],
+        list: [
+          "How does your attachment style influence your behavior in relationships?",
+          "How does it affect your reactions to conflict or intimacy?",
+          "What steps can you take toward a more secure attachment style?"
+        ],
+        submission: { topic: "Attachment Styles", fields: ["Your reflections — keyword \"Attachment Styles\""] }
+      },
+      {
+        title: "Identifying Toxicity in Relationships",
+        hours: 2,
+        body: ["Watch or read about common signs of toxicity (1 hour). Reflect (1 hour)."],
+        list: [
+          "Have you experienced or exhibited toxic behaviors in a relationship?",
+          "How did those behaviors affect you and the relationship?",
+          "What steps did you, or could you, take to address them?"
+        ],
+        submission: { topic: "Toxicity", fields: ["Your reflections — keyword \"Toxicity\""] }
+      },
+      {
+        title: "Consent",
+        hours: 1,
+        body: [
+          "Consent doesn't apply to just one part of a relationship — it applies across most interactions. Learn what it means and why it matters everywhere (30 min), then work through scenario-based exercises practicing giving and receiving consent (1 hour) and reflect (30 min)."
+        ],
+        list: [
+          "How do you ensure consent is present in your interactions?",
+          "Any past situations where consent was unclear or absent?",
+          "What strategies could improve communication around consent?"
+        ],
+        submission: { topic: "Consent", fields: ["Your reflections — keyword \"Consent\""] }
+      },
+      {
+        title: "Building Healthy Relationships",
+        hours: 3,
+        body: [
+          "In pairs or small groups, discuss how to integrate love languages, secure attachment, and clear consent into your relationships (1 hour). Then share experiences and strategies with the larger group (1 hour)."
+        ],
+        list: [
+          "What changes have you noticed in your relationships after applying these concepts?",
+          "How do you plan to keep fostering healthy relationships?",
+          "What support do you need from peers or facilitators?"
+        ],
+        submission: { topic: "Building Healthy Relationships", fields: ["Your reflections — keyword \"Healthy Relationships\""] }
+      }
+    ]
+  },
+  {
+    id: "week-6",
+    marker: "W6",
+    theme: "decisions",
+    title: "Week 6",
+    subtitle: "Decision-Making in Organizations",
+    hours: 9,
+    intro: [
+      "Enter your Week 5 group-discussion reflections before starting. This week is about building rigor by listening to peers and challenging each other's perspectives — plus some 'deliberate practice' (ask AI if you don't know the term) to really internalize the concepts.",
+      "We'll use AI to unpack parts of articles/videos we don't understand, while making sure we understand every resource fully — then challenge each other's understanding in a group."
+    ],
+    tasks: [
+      {
+        title: "Critical thinking",
+        hours: 3,
+        body: [
+          "Watch a video on critical thinking. Skim a mini-guide on critical thinking (AI can summarize it). Watch a video on metacognition. Read an article on critical thinking for problem solving.",
+          "Optional: complete the fun Argument Analysis tutorial exercises [A01]–[A13], using ChatGPT to summarize each page."
+        ],
+        list: [
+          "What was something new you learned about critical thinking?",
+          "Which tutorial exercises were easy vs. difficult — any pattern?",
+          "Apply what you learned to at least one situation on campus today — what changed vs. before?",
+          "How can critical thinking improve decision making?",
+          "What do you already know about decision making?",
+          "Patterns in how you've made recent campus decisions?",
+          "What do you want to learn about decision-making? Note past decisions you found hard."
+        ],
+        submission: { topic: "Critical Thinking Reflections", fields: ["Your answers to the reflection questions"] }
+      },
+      {
+        title: "Decision making",
+        hours: 3,
+        body: [
+          "Read five articles on decision making for young managers — even if you're not technically a manager, most principles apply to working with students. Critically assess what fits your context and what doesn't."
+        ],
+        list: [
+          "Advice on decision making for young managers", "How to overcome decision paralysis",
+          "HBR's 5 decision-making techniques", "Decision Making as a team sport",
+          "Atlassian's Playbook for team decision making"
+        ]
+      },
+      {
+        title: "Assignment — the dilemma protocol",
+        hours: 3,
+        body: [
+          "Write a paragraph describing a difficult decision-making situation (past or present) on your campus — this becomes your case.",
+          "In a group call (include your facilitator), practice the dilemma protocol in groups of 4: each person gets 2 minutes to read their case aloud without proposing solutions. Others get 5 minutes for clarifying questions only (e.g. \"did you mean...?\", \"what have you already tried?\") — never solution questions.",
+          "For 10 minutes, everyone except the case owner discusses and suggests approaches based on the articles, while the case owner stays silent. After that, only the case owner speaks — summarizing what they heard and what they'll try."
+        ],
+        submission: { topic: "Difficult Decision Case", fields: ["Your case paragraph"] }
+      },
+      {
+        title: "Post-discussion reflection",
+        hours: 0,
+        body: ["After the group discussion, answer in the form:"],
+        list: [
+          "What advice on your case are you curious to try?",
+          "What's new that you learned about decision making? Think of a past campus decision — what would you do differently now?"
+        ],
+        submission: { topic: "Decision-Making Discussion", fields: ["Your answers"] }
+      }
+    ]
+  },
+  {
+    id: "week-7",
+    marker: "W7",
+    theme: "frameworks",
+    title: "Week 7",
+    subtitle: "Decision-Making Frameworks",
+    hours: 9,
+    intro: [
+      "We'll explore several decision-making frameworks, each offering a different lens on how to decide well, so we can understand their strengths, weaknesses and best-fit uses."
+    ],
+    objectives: [
+      "Learn about different decision-making frameworks.",
+      "Apply these frameworks to real-life or hypothetical scenarios.",
+      "Reflect on the effectiveness and practicality of each framework."
+    ],
+    tasks: [
+      {
+        title: "Submission 1 — Introduction to Decision-Making Frameworks",
+        hours: 1,
+        body: [
+          "Overview presentation (30 min): why frameworks matter, and the week's goals.",
+          "Framework introduction (30 min): SWOT Analysis, Six Thinking Hats, OODA Loop, Decision Matrix, Pros & Cons Analysis."
+        ],
+        submission: { topic: "Frameworks — Introduction", fields: ["Reflection on the overview"] }
+      },
+      {
+        title: "Submission 2 — SWOT Analysis",
+        hours: 1.5,
+        body: [
+          "Research (30 min): read about Strengths/Weaknesses/Opportunities/Threats and watch a how-to video.",
+          "Application (45 min): in groups, conduct a SWOT analysis on a project or business idea.",
+          "Reflection (15 min): insights gained, and how SWOT aids strategic planning."
+        ],
+        submission: { topic: "SWOT Analysis", fields: ["Your group's SWOT + reflection"] }
+      },
+      {
+        title: "Submission 3 — Six Thinking Hats",
+        hours: 1.5,
+        body: [
+          "Introduction (30 min): Edward de Bono's Six Thinking Hats and parallel thinking — White (facts), Red (emotions), Black (caution), Yellow (benefits), Green (creativity), Blue (process).",
+          "Role-play (45 min): act out a decision scenario, each member wearing a different hat.",
+          "Debrief (15 min): insights on diverse thinking."
+        ],
+        submission: { topic: "Six Thinking Hats", fields: ["Your role-play reflection"] }
+      },
+      {
+        title: "Submission 4 — OODA Loop",
+        hours: 1.5,
+        body: [
+          "Concept (30 min): John Boyd's Observe–Orient–Decide–Act loop and its use in dynamic environments.",
+          "Simulation (45 min): apply the loop under a rapid decision-making scenario.",
+          "Reflection (15 min): effectiveness in fast-paced situations, and adaptation to other contexts."
+        ],
+        submission: { topic: "OODA Loop", fields: ["Your simulation reflection"] }
+      },
+      {
+        title: "Submission 5 — Decision Matrix",
+        hours: 1.5,
+        body: [
+          "Explanation (30 min): evaluating and prioritizing options by criteria.",
+          "Application (45 min): in pairs, build a decision matrix for a real personal or professional decision.",
+          "Discussion (15 min): clarity and structure the matrix provided."
+        ],
+        submission: { topic: "Decision Matrix", fields: ["Your matrix + outcome"] }
+      },
+      {
+        title: "Submission 6 — Pros and Cons Analysis",
+        hours: 1.5,
+        body: [
+          "Introduction (30 min): weighing benefits and drawbacks.",
+          "Analysis (45 min): pick a current issue and run a pros/cons analysis.",
+          "Discussion (15 min): how it complements other frameworks."
+        ],
+        submission: { topic: "Pros and Cons Analysis", fields: ["Your analysis + reflection"] }
+      },
+      {
+        title: "Submission 7 — Group Project & Presentation",
+        hours: 1.5,
+        body: [
+          "Group project (60 min): pick a complex decision and solve it using one or more frameworks; prepare a presentation of the process and conclusions.",
+          "Presentation (30 min): present to the larger group, receive feedback, discuss lessons learned."
+        ],
+        submission: { topic: "Group Project and Presentation", fields: ["Link to your presentation / summary"] }
+      }
+    ]
+  },
+  {
+    id: "week-8-9",
+    marker: "W8·9",
+    theme: "capstone",
+    title: "Weeks 8 & 9",
+    subtitle: "Designing Your Own Bootcamp",
+    hours: 12,
+    intro: [
+      "A step-by-step journey to design your own bootcamp for your own students. Work in your assigned groups and help each other move fast together."
+    ],
+    tasks: [
+      {
+        title: "Submission 1 — Reflect on your learning experience",
+        hours: 2,
+        body: ["Discuss as a group, then submit a summary:"],
+        list: [
+          "What did you enjoy about the Agla Kadam bootcamp? Which resource types (articles/videos/discussions) landed best for you?",
+          "What could have been better — more fun, fast, or effective?",
+          "What lasting changes has this experience made in you? Share 2 examples of anything different on campus."
+        ],
+        submission: { topic: "Learning Experience Reflection", fields: ["Summary of your group discussion"] }
+      },
+      {
+        title: "Submission 2 — Learning about learning",
+        hours: 2,
+        body: ["Learn about Universal Design for Learning (UDL). Write about which UDL principles you saw come alive during your Agla Kadam experience."],
+        submission: { topic: "UDL Learning", fields: ["Your write-up"] }
+      },
+      {
+        title: "Submission 3 — Structuring learning experiences",
+        hours: 4,
+        body: ["Pick any 3 topics from Weeks 1–7 and design activities you could facilitate for students to learn the same concepts. Using UDL principles, design 3 full session plans for your campus."],
+        submission: { topic: "Session Plans", fields: ["Links to your 3 session plans"] }
+      },
+      {
+        title: "Submission 4 — Facilitate the sessions",
+        hours: 3,
+        body: [
+          "Facilitate the sessions you planned with real students on your campus. Take a video of an interesting facilitation moment and upload it to Slack.",
+          "Circulate a feedback form to your students and gather their responses."
+        ],
+        submission: { topic: "Student Feedback (circulate to your own students)", fields: ["This is a separate form you circulate, not the master tracker"] }
+      },
+      {
+        title: "Submission 5 — Final showcase & reflections",
+        hours: 1,
+        body: [
+          "On the celebration call, facilitate a small part of one session for your peers. Then, as a group, discuss:"
+        ],
+        list: [
+          "What did you enjoy about designing and facilitating the learning experience?",
+          "What was the most challenging part of designing and facilitating it?",
+          "What do you want to keep learning and practicing about facilitation?"
+        ],
+        submission: { topic: "Final Showcase Reflection", fields: ["Your closing reflection"] }
+      }
+    ]
+  }
+];
+
+// Flattened list of every distinct submission-form topic, in doc order — this is
+// exactly the dropdown option list used by the single master Google Form.
+const FORM_TOPICS = WAYPOINTS.flatMap(w =>
+  (w.tasks || [])
+    .map(t => t.submission)
+    .filter(s => s && s.topic && !/slack only|circulate/i.test(s.topic))
+    .map(s => ({ week: w.title, marker: w.marker, topic: s.topic, fields: s.fields }))
+);
+</script>
+<script>
+const ICONS = {
+  reading: `<circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M24 16c-3-2-7-2-10-1v16c3-1 7-1 10 1 3-2 7-2 10-1V15c-3-1-7-1-10 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 16v16" stroke="currentColor" stroke-width="1.6"/>`,
+  listening: `<circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 22a7 7 0 0 1 14 0c0 5-3 6-3 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="28" cy="33" r="1.6" fill="currentColor"/><path d="M14 20c0-1 .3-2 .8-3" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
+  mindsets: `<circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M24 24 29 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="24" r="1.6" fill="currentColor"/>`,
+  socratic: `<circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="21" cy="21" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M26 26 32 32" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M19 19q1-2 3 0t0 3" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
+  hackathon: `<circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M24 12c4 3 6 8 5 14l-5 4-5-4c-1-6 1-11 5-14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 30l-3 6M28 30l3 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="20" r="1.6" fill="currentColor"/>`,
+  relationships: `<circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="28" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>`,
+  decisions: `<circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M24 14v18M15 20l9-4 9 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 20c0 3-2 6-2 6h4s-2-3-2-6ZM33 20c0 3-2 6-2 6h4s-2-3-2-6Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M18 34h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
+  frameworks: `<circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="26" y="14" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="26" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="26" y="26" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>`,
+  capstone: `<circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 34 30 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M30 16c2 0 3 1 3 3s-2 4-5 3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="34" r="1.8" fill="currentColor"/>`,
+  dashboard: `<circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 30l5-8 5 4 8-12" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="14" r="1.8" fill="currentColor"/>`
+};
+
+const THEME_COLORS = {
+  reading: "#D9614F", listening: "#2F9BD6", mindsets: "#E3A83C", socratic: "#8A6FD1",
+  hackathon: "#2FAE8A", relationships: "#E1668C", decisions: "#4C63C9",
+  frameworks: "#D97E34", capstone: "#C9A227"
+};
+
+function iconSvg(key){
+  return `<svg viewBox="0 0 48 48" fill="none" style="color:var(--accent)">${ICONS[key]||ICONS.reading}</svg>`;
+}
+
+// Small activity-type icons used inline on task cards.
+const TASK_ICONS = {
+  book: `<path d="M2 4c2-1.4 5-1.4 7 0v14c-2-1.4-5-1.4-7 0V4Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M16 4c-2-1.4-5-1.4-7 0v14c2-1.4 5-1.4 7 0V4Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>`,
+  group: `<circle cx="6" cy="7" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="14" cy="7" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M1 18c0-3 2.5-5 5-5s5 2 5 5M9 18c0-3 2.5-5 5-5s5 2 5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>`,
+  person: `<circle cx="10" cy="6" r="3.2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M3 18c0-3.5 3-6.2 7-6.2s7 2.7 7 6.2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>`,
+  chat: `<path d="M2 3h12v9H7l-4 3v-3H2V3Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M17 8h1v9l-4-3h-5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>`,
+  pen: `<path d="M3 17l1-4L13 4l3 3-9 9-4 1Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.5"/>`,
+  play: `<circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 6.5l6 3.5-6 3.5v-7Z" fill="currentColor"/>`,
+  link: `<path d="M8 12l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 14l-2 2a3 3 0 01-4-4l3-3a3 3 0 014 0" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M14 6l2-2a3 3 0 014 4l-3 3a3 3 0 01-4 0" stroke="currentColor" stroke-width="1.5" fill="none"/>`,
+  quiz: `<circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M7.5 8a2.5 2.5 0 015 .3c0 1.7-2 1.5-2 3.4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="10.5" cy="14.5" r=".9" fill="currentColor"/>`,
+  build: `<path d="M3 17l6-6M13 4l3 3-3 3-3-3 3-3ZM9 8l6 6-2 2-6-6 2-2Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/>`,
+  vote: `<path d="M10 2l1.6 3.6 4 .4-3 2.7.9 3.9L10 10.7 6.5 12.6l.9-3.9-3-2.7 4-.4L10 2Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/>`
+};
+function taskIcon(t){
+  const s = ((t.mode||'') + ' ' + (t.title||'')).toLowerCase();
+  let key = 'pen';
+  if(/read|book|article/.test(s)) key = 'book';
+  else if(/vote|present|showcase/.test(s)) key = 'vote';
+  else if(/group|team|trio|pair/.test(s)) key = 'group';
+  else if(/discussion|helping|question/.test(s)) key = 'chat';
+  else if(/quiz|reflect/.test(s)) key = 'quiz';
+  else if(/watch|video/.test(s)) key = 'play';
+  else if(/app|link|prototype|build|hackathon|develop/.test(s)) key = 'build';
+  else if(/individual/.test(s)) key = 'person';
+  return `<span class="task-icon"><svg viewBox="0 0 20 20">${TASK_ICONS[key]}</svg></span>`;
+}
+
+// Full-width themed banner illustrations, one per waypoint.
+// Decorative confetti dots scattered behind each banner's main motif — adds
+// color and life without competing with the icon reading clearly.
+function confetti(seedOffsets){
+  return seedOffsets.map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".55"/>`).join('');
+}
+const CONF_A = confetti([[70,30,5,'var(--wc)'],[900,140,6,'var(--pine)'],[860,35,4,'var(--wc)'],[60,150,4,'var(--pine)'],[200,150,3.5,'var(--wc)'],[760,150,4,'var(--pine)']]);
+
+const BANNERS = {
+  reading: `<svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+    ${CONF_A}
+    <g transform="translate(340,20)">
+      <path d="M140 138c-46-20-96-20-140 0V28c44-20 94-20 140 0Z" fill="var(--wc)" opacity=".92"/>
+      <path d="M140 138c46-20 96-20 140 0V28c-44-20-94-20-140 0Z" fill="var(--wc)" opacity=".7"/>
+      <path d="M140 28v110" stroke="var(--surface)" stroke-width="3"/>
+      <path d="M20 50h60M20 66h50M20 82h58" stroke="var(--surface)" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      <path d="M200 50h60M200 66h50M200 82h58" stroke="var(--surface)" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    </g>
+    <g stroke="var(--pine)" stroke-width="4" stroke-linecap="round">
+      <path d="M120 150V90M136 150V70M152 150V100"/>
+      <path d="M800 60h130M800 84h100M800 108h120"/>
+    </g>
+  </svg>`,
+  listening: `<svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+    ${CONF_A}
+    <g>
+      <rect x="330" y="34" width="180" height="100" rx="24" fill="var(--wc)" opacity=".92"/>
+      <path d="M400 134l-18 28-6-28Z" fill="var(--wc)" opacity=".92"/>
+      <circle cx="380" cy="82" r="7" fill="var(--surface)"/><circle cx="420" cy="82" r="7" fill="var(--surface)"/>
+      <path d="M375 100q30 20 60 0" stroke="var(--surface)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g>
+      <rect x="560" y="56" width="130" height="76" rx="20" fill="var(--pine)" opacity=".85"/>
+      <path d="M612 132l12 22 8-22Z" fill="var(--pine)" opacity=".85"/>
+      <path d="M590 92q15 14 30 0M640 92q15 14 30 0" stroke="var(--surface)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g stroke="var(--wc)" stroke-width="4" stroke-linecap="round">
+      <path d="M170 70a26 26 0 0136 0M160 90a42 42 0 0158 0"/>
+    </g>
+  </svg>`,
+  mindsets: `<svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+    ${CONF_A}
+    <path d="M240 150l110-100 90 45 110-70v175H240Z" fill="var(--wc)" opacity=".24"/>
+    <g stroke="var(--wc)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M240 150l110-100 90 45 110-70"/>
+    </g>
+    <g stroke="var(--pine)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M240 150l110-55 90 25 110-100"/>
+    </g>
+    <circle cx="740" cy="30" r="22" fill="var(--wc)" opacity=".85"/>
+    <circle cx="240" cy="150" r="7" fill="var(--ink)"/>
+    <circle cx="440" cy="70" r="7" fill="var(--ink)"/>
+  </svg>`,
+  socratic: `<svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+    ${CONF_A}
+    <g transform="translate(410,20)">
+      <path d="M20 30h80l-14 60H34Z" fill="var(--wc)" opacity=".9"/>
+      <rect x="42" y="90" width="36" height="20" fill="var(--wc)" opacity=".6"/>
+      <rect x="34" y="110" width="52" height="12" rx="4" fill="var(--wc)" opacity=".9"/>
+      <path d="M55 8v14" stroke="var(--wc)" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g stroke="var(--pine)" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M700 50q16-22 34 0t0 32"/>
+      <path d="M180 80q14-18 28 0t0 26"/>
+    </g>
+    <circle cx="734" cy="112" r="6" fill="var(--pine)"/>
+    <circle cx="208" cy="136" r="5" fill="var(--pine)"/>
+  </svg>`,
+  hackathon: `<svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+    ${CONF_A}
+    <g transform="translate(400,10)">
+      <path d="M80 20c26 20 40 52 32 90l-32 24-32-24c-8-38 6-70 32-90Z" fill="var(--wc)" opacity=".92"/>
+      <circle cx="80" cy="66" r="12" fill="var(--surface)"/>
+      <path d="M46 116l-18 34M114 116l18 34" stroke="var(--wc)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M80 134v30" stroke="var(--pine)" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g fill="var(--pine)">
+      <rect x="150" y="100" width="110" height="62" rx="8" opacity=".85"/>
+      <rect x="140" y="160" width="130" height="10" rx="4" opacity=".6"/>
+    </g>
+    <g stroke="var(--wc)" stroke-width="5" stroke-linecap="round">
+      <path d="M700 120l24-18 24 18M724 102v52"/>
+    </g>
+  </svg>`,
+  relationships: `<svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+    ${CONF_A}
+    <circle cx="430" cy="95" r="48" fill="var(--wc)" opacity=".8"/>
+    <circle cx="530" cy="95" r="48" fill="var(--pine)" opacity=".8"/>
+    <path d="M462 58c14-14 34-14 34 8 0 18-34 40-34 40s-34-22-34-40c0-22 20-22 34-8Z" fill="var(--surface)"/>
+  </svg>`,
+  decisions: `<svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+    ${CONF_A}
+    <g stroke="var(--wc)" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M480 40v100"/>
+      <path d="M410 62l70-24 70 24"/>
+      <path d="M410 62c0 18-14 34-14 34h28s-14-16-14-34ZM550 62c0 18-14 34-14 34h28s-14-16-14-34Z"/>
+      <path d="M436 140h88"/>
+    </g>
+    <circle cx="480" cy="30" r="10" fill="var(--pine)"/>
+    <circle cx="424" cy="96" r="16" fill="var(--wc)" opacity=".25"/>
+    <circle cx="536" cy="96" r="16" fill="var(--wc)" opacity=".25"/>
+  </svg>`,
+  frameworks: `<svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+    ${CONF_A}
+    <g>
+      <rect x="400" y="34" width="60" height="60" rx="12" fill="var(--wc)" opacity=".9"/>
+      <rect x="470" y="34" width="60" height="60" rx="12" fill="var(--pine)" opacity=".85"/>
+      <rect x="400" y="104" width="60" height="60" rx="12" fill="var(--pine)" opacity=".7"/>
+      <rect x="470" y="104" width="60" height="60" rx="12" fill="var(--wc)" opacity=".7"/>
+    </g>
+    <path d="M460 64h10M430 94v10M500 94v10M460 134h10" stroke="var(--surface)" stroke-width="5" stroke-linecap="round"/>
+  </svg>`,
+  capstone: `<svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+    ${CONF_A}
+    <g stroke="var(--wc)" stroke-width="6" stroke-linecap="round">
+      <path d="M400 150l110-95"/>
+    </g>
+    <path d="M500 45c14 0 22 8 22 18s-14 24-32 18c-4-14 2-30 10-36Z" fill="var(--wc)" opacity=".9"/>
+    <circle cx="400" cy="150" r="9" fill="var(--pine)"/>
+    <path d="M600 55v70M600 55l34 11-34 13Z" fill="var(--pine)" opacity=".9"/>
+  </svg>`
+};
+
+function esc(s){ return (s||'').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+function renderTask(t, weekTitle){
+  const metaChips = [];
+  if(t.mode) metaChips.push(`<span class="chip">${esc(t.mode)}</span>`);
+  if(t.hours) metaChips.push(`<span class="chip time">${t.hours}h</span>`);
+  if(t.cadence) metaChips.push(`<span class="chip">${esc(t.cadence)}</span>`);
+
+  let body = (t.body||[]).map(p=>`<p>${esc(p)}</p>`).join('');
+  let list = t.list ? `<ul class="list">${t.list.map(li=>`<li>${esc(li)}</li>`).join('')}</ul>` : '';
+  let body2 = t.body2 ? t.body2.map(p=>`<p>${esc(p)}</p>`).join('') : '';
+  let sources = t.sources ? `<div class="sources">${t.sources.map(s=>`<div class="source-item"><b>${esc(s.name)}</b>${s.note?` — ${esc(s.note)}`:''}</div>`).join('')}</div>` : '';
+
+  let submit = '';
+  if(t.submission){
+    const isSlack = /slack only|circulate/i.test(t.submission.topic);
+    submit = `<div class="submit-chip ${isSlack?'slack':''}">
+      <span class="label">${isSlack?'Not a form':'Submit via'}</span>
+      <span class="topic">${esc(t.submission.topic)}</span>
+      ${isSlack?'':`<button onclick="jumpToSubmit('${esc(t.submission.topic).replace(/'/g,"\\'")}', '${esc(weekTitle).replace(/'/g,"\\'")}')">Go to form →</button>`}
+    </div>`;
+  }
+
+  return `<div class="task">
+    <div class="task-head"><h3>${taskIcon(t)}${esc(t.title)}</h3><div class="meta">${metaChips.join('')}</div></div>
+    <div class="prose">${body}${list}${body2}${sources}</div>
+    ${submit}
+  </div>`;
+}
+
+function renderWaypoint(w){
+  const objectives = w.objectives ? `<div class="objectives"><b>Objectives</b><ol>${w.objectives.map(o=>`<li>${esc(o)}</li>`).join('')}</ol></div>` : '';
+  const intro = `<div class="prose">${(w.intro||[]).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
+  const tasks = `<div class="tasks">${(w.tasks||[]).map(t=>renderTask(t, w.title)).join('')}</div>`;
+  const notes = w.notes ? `<div class="notes">${w.notes.map(n=>`<div class="note"><b>${esc(n.title)}</b><p>${esc(n.body)}</p></div>`).join('')}</div>` : '';
+  return `<section class="waypoint" id="${w.id}" style="--wc:${THEME_COLORS[w.theme]||'var(--accent)'}">
+    <div class="wp-head">
+      <div class="badge">${iconSvg(w.theme)}</div>
+      <div>
+        <span class="eyebrow">${esc(w.title)}</span>
+        <h2>${esc(w.subtitle)}</h2>
+        <div class="hours-pill">◷ ~${w.hours}h this stretch</div>
+      </div>
+    </div>
+    <div class="wp-banner">${BANNERS[w.theme]||''}</div>
+    ${objectives}${intro}${tasks}${notes}
+  </section>`;
+}
+
+document.getElementById('main').innerHTML = WAYPOINTS.map(renderWaypoint).join('') + document.getElementById('main').innerHTML;
+
+// Trail nav
+const trailItems = [
+  ...WAYPOINTS.map(w=>({id:w.id, marker:w.marker, title:w.title, color:THEME_COLORS[w.theme]})),
+  {id:'submit', marker:'✎', title:'Submit', color:'var(--accent)'},
+  {id:'dashboard', marker:'◷', title:'Dashboard', color:'var(--pine)'}
+];
+document.getElementById('trailLine').innerHTML = trailItems.map(w=>`<a href="#${w.id}" data-id="${w.id}" style="--wc:${w.color}"><b>${esc(w.marker)}</b><small>${esc(w.title)}</small></a>`).join('');
+
+// Hero stats
+const totalHours = WAYPOINTS.reduce((a,w)=>a+w.hours,0);
+document.getElementById('heroStats').innerHTML = [
+  [WAYPOINTS.length, 'Waypoints'],
+  [totalHours, 'Total hours'],
+  [FORM_TOPICS.length, 'Submission points'],
+].map(([n,l])=>`<div class="hero-stat"><b>${n}</b><span>${l}</span></div>`).join('');
+
+// Scrollspy
+const sections = [...document.querySelectorAll('section.waypoint')];
+const links = [...document.querySelectorAll('.trail a')];
+const spy = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const l = links.find(l=>l.dataset.id===e.target.id);
+      if(l) l.classList.add('active');
+    }
+  });
+},{ rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s=>spy.observe(s));
+
+// Theme toggle
+const themeBtns = document.querySelectorAll('[data-theme-choice]');
+themeBtns.forEach(b=>b.addEventListener('click', ()=>{
+  const choice = b.dataset.themeChoice;
+  themeBtns.forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  if(choice==='auto'){ document.documentElement.removeAttribute('data-theme'); }
+  else{ document.documentElement.setAttribute('data-theme', choice); }
+}));
+
+function jumpToSubmit(topic, week){
+  const url = (typeof prefillUrl === 'function') ? prefillUrl(topic, week) : null;
+  if(url){
+    window.open(url, '_blank', 'noopener');
+    return;
+  }
+  // Fallback while the live form isn't wired up yet: jump to the in-page picker.
+  const sel = document.getElementById('topicSelect');
+  if(sel){ sel.value = topic; sel.dispatchEvent(new Event('change')); }
+  const target = document.getElementById('submit');
+  if(target) target.scrollIntoView({behavior:'smooth'});
+}
+
+// Contour canvas background
+(function(){
+  const c = document.getElementById('contour');
+  const ctx = c.getContext('2d');
+  function size(){
+    c.width = c.parentElement.clientWidth;
+    c.height = c.parentElement.clientHeight;
+  }
+  function draw(){
+    size();
+    const w = c.width, h = c.height;
+    ctx.clearRect(0,0,w,h);
+    const isDark = getComputedStyle(document.documentElement).colorScheme === 'dark';
+    ctx.strokeStyle = isDark ? 'rgba(227,169,74,0.16)' : 'rgba(168,104,26,0.16)';
+    ctx.lineWidth = 1.1;
+    const lines = 9;
+    for(let i=0;i<lines;i++){
+      const baseY = h*0.15 + i*(h*0.09);
+      ctx.beginPath();
+      for(let x=0;x<=w;x+=6){
+        const y = baseY + Math.sin(x*0.008 + i*0.7)*18 + Math.sin(x*0.021 + i)*7;
+        if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+  }
+  draw();
+  window.addEventListener('resize', draw);
+  setTimeout(draw, 50);
+})();
+
+// ---- Program-at-a-glance roadmap diagram ----
+(function(){
+  const n = WAYPOINTS.length;
+  const W = 1180, H = 190, padX = 70;
+  const step = (W - padX*2) / (n-1);
+  const amp = 46;
+  const pts = WAYPOINTS.map((w,i)=>{
+    const x = padX + step*i;
+    const y = H/2 + Math.sin(i*1.15)*amp;
+    return {x,y,w};
+  });
+  let pathD = `M ${pts[0].x} ${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){
+    const prev = pts[i-1], cur = pts[i];
+    const mx = (prev.x+cur.x)/2;
+    pathD += ` C ${mx} ${prev.y}, ${mx} ${cur.y}, ${cur.x} ${cur.y}`;
+  }
+  const nodes = pts.map((p,i)=>`
+    <a href="#${p.w.id}">
+      <circle class="node-circle" cx="${p.x}" cy="${p.y}" r="20" style="stroke:${THEME_COLORS[p.w.theme]||'var(--accent)'};fill:color-mix(in srgb, ${THEME_COLORS[p.w.theme]||'var(--accent)'} 16%, var(--surface))"></circle>
+      <text class="node-label" x="${p.x}" y="${p.y+4}" text-anchor="middle">${esc(p.w.marker)}</text>
+      <text class="node-sub" x="${p.x}" y="${p.y + (i%2===0? 38: -30)}" text-anchor="middle">${esc(p.w.title.replace('Ground Zero','Ground 0').replace('Weeks 8 & 9','W8–9'))}</text>
+    </a>`).join('');
+  const svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <path class="trail-path" d="${pathD}"></path>
+    ${nodes}
+  </svg>`;
+  document.getElementById('roadmap-mount').outerHTML = `
+    <div class="roadmap">
+      <h2>The Route — nine waypoints, ${totalHours} hours</h2>
+      ${svg}
+    </div>`;
+})();
+
+// ---- Mini diagram: Week 2 mindset spectrum ----
+(function(){
+  const host = document.querySelector('#week-2 .tasks .task:nth-child(2)');
+  if(!host) return;
+  const pairs = [
+    ['Fixed','Growth'], ['Scarcity','Abundance'], ['Complaining','Solution'],
+    ['Hero','Leadership'], ['Apathy','Empathy'], ['Reactive','Proactive'], ['Competitive','Collaborative']
+  ];
+  const rowH = 26, W = 620, H = pairs.length*rowH + 20;
+  const rows = pairs.map((p,i)=>{
+    const y = 16 + i*rowH;
+    return `<text class="md-sub" x="6" y="${y+4}" text-anchor="start">${esc(p[0])}</text>
+      <line x1="130" y1="${y}" x2="${W-130}" y2="${y}" stroke="var(--border)" stroke-width="2"></line>
+      <circle cx="${W-130}" cy="${y}" r="4.5" fill="var(--pine)"></circle>
+      <text class="md-label" x="${W-6}" y="${y+4}" text-anchor="end">${esc(p[1])}</text>`;
+  }).join('');
+  host.insertAdjacentHTML('beforeend', `<div class="mini-diagram"><svg viewBox="0 0 ${W} ${H}">${rows}</svg></div>`);
+})();
+
+// ---- Mini diagram: Week 5 love languages ----
+(function(){
+  const host = document.querySelector('#week-5 .tasks .task:nth-child(1)');
+  if(!host) return;
+  const items = [
+    ['Words', 'Affirmation'], ['Acts', 'of Service'], ['Gifts', 'Receiving'], ['Time', 'Quality'], ['Touch', 'Physical']
+  ];
+  const cw = 108, H = 100;
+  const svg = items.map((it,i)=>{
+    const cx = 54 + i*cw;
+    return `<circle cx="${cx}" cy="34" r="26" fill="none" stroke="var(--accent)" stroke-width="1.6"></circle>
+      <text class="md-label" x="${cx}" y="39" text-anchor="middle">${esc(it[0])}</text>
+      <text class="md-sub" x="${cx}" y="78" text-anchor="middle">${esc(it[1])}</text>`;
+  }).join('');
+  host.insertAdjacentHTML('beforeend', `<div class="mini-diagram"><svg viewBox="0 0 ${cw*items.length} ${H}">${svg}</svg></div>`);
+})();
+
+// ---- Mini diagram: Week 7 frameworks map ----
+(function(){
+  const host = document.querySelector('#week-7 .tasks .task:nth-child(1)');
+  if(!host) return;
+  const frameworks = ['SWOT','Six Hats','OODA','Matrix','Pros/Cons'];
+  const W = 620, H = 190, cx = W/2, cy = 95, r = 62;
+  const nodes = frameworks.map((f,i)=>{
+    const angle = -Math.PI/2 + i*(2*Math.PI/frameworks.length);
+    const x = cx + Math.cos(angle)*r, y = cy + Math.sin(angle)*r;
+    return {f,x,y};
+  });
+  const spokes = nodes.map(n=>`<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="var(--border)" stroke-width="1.6"></line>`).join('');
+  const dots = nodes.map(n=>`<circle cx="${n.x}" cy="${n.y}" r="26" fill="var(--surface)" stroke="var(--pine)" stroke-width="1.6"></circle><text class="md-label" x="${n.x}" y="${n.y+4}" text-anchor="middle">${esc(n.f)}</text>`).join('');
+  const svg = `<circle cx="${cx}" cy="${cy}" r="22" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"></circle>
+    <text class="md-label" x="${cx}" y="${cy+4}" text-anchor="middle">Decide</text>
+    ${spokes}${dots}`;
+  host.insertAdjacentHTML('beforeend', `<div class="mini-diagram"><svg viewBox="0 0 ${W} ${H}">${svg}</svg></div>`);
+})();
+</script>
+
+<!-- ===================== SUBMIT + DASHBOARD ===================== -->
+<script>
+// ---- Config: fill these in once the master Google Form + Sheet exist ----
+const FORM_CONFIG = {
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc51Y4M8mSK1l6QWM4NJcs4G0GGGQk6vI46I_4eEWGOmvh1JQ/viewform",
+  topicEntryId: "entry.210736890",
+  topicValues: {}         // map of topic string -> exact option value in the live form (if different)
+};
+let LIVE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ9vkU-xZxec1fcVFdnCL1rVa2P3bRnnd2RnJFDrYfTHrTUNcyuB6KUj4zkjUAw_4lp78MgWmTFCb8Q/pub?gid=1632890242&single=true&output=csv";
+
+// The live form's dropdown choices are labeled "[Week Title] Topic" — reconstruct
+// that exact label so prefill lands on the right branch. topicValues can override
+// per-topic if a label ever needs to diverge from this pattern.
+function prefillUrl(topic, week){
+  if(!FORM_CONFIG.formUrl || !FORM_CONFIG.topicEntryId) return null;
+  const val = FORM_CONFIG.topicValues[topic] || `[${week}] ${topic}`;
+  return `${FORM_CONFIG.formUrl}?usp=pp_url&${FORM_CONFIG.topicEntryId}=${encodeURIComponent(val)}`;
+}
+
+// De-duplicate topics that appear on more than one task (e.g. a phase-1/phase-2
+// pair sharing one form) so the picker doesn't show the same option twice.
+const UNIQUE_FORM_TOPICS = Array.from(
+  new Map(FORM_TOPICS.map(f=>[f.topic, f])).values()
+);
+
+(function(){
+  const optionsHtml = UNIQUE_FORM_TOPICS.map(f=>`<option value="${esc(f.topic)}">${esc(f.marker)} · ${esc(f.topic)}</option>`).join('');
+  const html = `
+  <section class="waypoint" id="submit">
+    <div class="wp-head">
+      <div class="badge">${iconSvg('capstone')}</div>
+      <div>
+        <span class="eyebrow">One form, every submission</span>
+        <h2>Submit your work</h2>
+        <div class="hours-pill">${UNIQUE_FORM_TOPICS.length} topics · pick yours below</div>
+      </div>
+    </div>
+    <div class="prose"><p>Every submission point across all nine weeks funnels into a single Google Form. Pick what you're turning in below, then open the form — it'll land you straight on the right section, pre-selected.</p></div>
+    <div class="form-wrap">
+      <select id="topicSelect">${optionsHtml}</select>
+      <div id="formHolder"></div>
+    </div>
+  </section>`;
+  document.getElementById('main').insertAdjacentHTML('beforeend', html);
+
+  const holder = document.getElementById('formHolder');
+  const sel = document.getElementById('topicSelect');
+  function renderHolder(){
+    const topic = sel.value;
+    const entry = UNIQUE_FORM_TOPICS.find(f=>f.topic===topic);
+    const url = prefillUrl(topic, entry && entry.week);
+    if(url){
+      holder.innerHTML = `<div class="form-placeholder">
+        <div class="big">📝</div>
+        <p><strong>Fields for "${esc(topic)}"</strong></p>
+        <ul class="list" style="text-align:left;display:inline-block;margin-top:.6rem">${(entry?.fields||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+        <p style="margin-top:1.2rem"><a href="${url}" target="_blank" rel="noopener" style="display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:.6rem 1.2rem;border-radius:999px;font-size:.9rem">Open the form ↗</a></p>
+      </div>`;
+    } else {
+      holder.innerHTML = `<div class="form-placeholder">
+        <div class="big">📝</div>
+        <p><strong>Form fields for this topic</strong></p>
+        <ul class="list" style="text-align:left;display:inline-block;margin-top:.6rem">${(entry?.fields||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+        <p style="margin-top:1rem;color:var(--muted);font-size:.82rem">The live link appears here automatically once the master form is connected.</p>
+      </div>`;
+    }
+  }
+  sel.addEventListener('change', renderHolder);
+  renderHolder();
+})();
+</script>
+
+<script>
+// ---- Sample dashboard data (replaced by live sheet once LIVE_CSV_URL is set) ----
+const SAMPLE = {
+  byWeek: [
+    {label:'Ground Zero', value: 41}, {label:'Week 1', value: 27}, {label:'Week 2', value: 33},
+    {label:'Week 3', value: 24}, {label:'Week 4', value: 19}, {label:'Week 5', value: 22},
+    {label:'Week 6', value: 17}, {label:'Week 7', value: 21}, {label:'Weeks 8–9', value: 12}
+  ],
+  topContributors: [
+    {label:'Aditi R.', value: 29}, {label:'Rahul M.', value: 26}, {label:'Sneha K.', value: 24},
+    {label:'Farhan A.', value: 21}, {label:'Priya D.', value: 18}
+  ],
+  recent: [
+    {name:'Aditi R.', week:'Week 2', topic:'Mindset Reflections', when:'2026-08-04 21:10'},
+    {name:'Rahul M.', week:'Week 6', topic:'Critical Thinking Reflections', when:'2026-08-04 19:42'},
+    {name:'Sneha K.', week:'Week 5', topic:'Attachment Styles', when:'2026-08-04 18:05'},
+    {name:'Farhan A.', week:'Ground Zero', topic:'Article Reflections', when:'2026-08-03 22:51'},
+    {name:'Priya D.', week:'Week 7', topic:'SWOT Analysis', when:'2026-08-03 20:13'},
+    {name:'Aditi R.', week:'Week 1', topic:'Week 1 — Reflections', when:'2026-08-02 21:37'}
+  ]
+};
+
+function barChart(rows, hueVar){
+  const max = Math.max(...rows.map(r=>r.value), 1);
+  return `<div class="bars">${rows.map(r=>`
+    <div class="bar-row">
+      <span class="name">${esc(r.label)}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(r.value/max*100).toFixed(1)}%;background:var(${hueVar})"></div></div>
+      <span class="val">${r.value}</span>
+    </div>`).join('')}</div>`;
+}
+
+function renderDashboard(data, isLive){
+  const totalSubs = data.byWeek.reduce((a,r)=>a+r.value,0);
+  const uniqueParticipants = new Set(data.recent.map(r=>r.name)).size || data.topContributors.length;
+  const weeksActive = data.byWeek.filter(r=>r.value>0).length;
+  const html = `
+  <section class="waypoint" id="dashboard">
+    <div class="wp-head">
+      <div class="badge">${iconSvg('dashboard')}</div>
+      <div>
+        <span class="eyebrow">Basecamp</span>
+        <h2>Submissions Dashboard</h2>
+        <div class="hours-pill">${isLive?'Live from the response sheet':'Sample data'}</div>
+      </div>
+    </div>
+    <div class="dash-banner">${isLive?'✓ Connected to the live Google Sheet.':'ⓘ Showing sample data — this switches to the real, live sheet automatically once the master form is connected and published.'}</div>
+    <div class="stat-row">
+      <div class="stat-tile"><div class="num">${totalSubs}</div><div class="lbl">Total submissions</div></div>
+      <div class="stat-tile"><div class="num">${uniqueParticipants}</div><div class="lbl">Participants</div></div>
+      <div class="stat-tile"><div class="num">${weeksActive}/${data.byWeek.length}</div><div class="lbl">Waypoints active</div></div>
+      <div class="stat-tile"><div class="num">${FORM_TOPICS.length}</div><div class="lbl">Tracked topics</div></div>
+    </div>
+    <div class="chart-card">
+      <h4>Submissions by waypoint</h4>
+      ${barChart(data.byWeek, '--s1')}
+    </div>
+    <div class="chart-card">
+      <h4>Most active participants</h4>
+      ${barChart(data.topContributors, '--s3')}
+    </div>
+    <div class="chart-card">
+      <h4>Recent submissions</h4>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Name</th><th>Waypoint</th><th>Topic</th><th>Submitted</th></tr></thead>
+        <tbody>${data.recent.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.week)}</td><td>${esc(r.topic)}</td><td style="font-variant-numeric:tabular-nums">${esc(r.when)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+  </section>`;
+  const existing = document.getElementById('dashboard');
+  if(existing) existing.outerHTML = html;
+  else document.getElementById('main').insertAdjacentHTML('beforeend', html);
+}
+
+function parseCsv(text){
+  const rows = text.trim().split('\n').map(r=>r.split(',').map(c=>c.replace(/^"|"$/g,'').trim()));
+  return rows;
+}
+
+async function loadLiveData(){
+  if(!LIVE_CSV_URL) { renderDashboard(SAMPLE, false); return; }
+  try{
+    const res = await fetch(LIVE_CSV_URL);
+    const text = await res.text();
+    const rows = parseCsv(text);
+    // Expect a "Dashboard Data" sheet shaped as: name, week, topic, timestamp
+    const header = rows[0].map(h=>h.toLowerCase());
+    const body = rows.slice(1).filter(r=>r.length>1);
+    const iName = header.indexOf('name'), iWeek = header.indexOf('week'), iTopic = header.indexOf('topic'), iWhen = header.indexOf('timestamp');
+    const recent = body.slice(-8).reverse().map(r=>({name:r[iName]||'—', week:r[iWeek]||'—', topic:r[iTopic]||'—', when:r[iWhen]||'—'}));
+    const byWeekMap = {};
+    body.forEach(r=>{ const w = r[iWeek]||'Unknown'; byWeekMap[w]=(byWeekMap[w]||0)+1; });
+    const byWeek = WAYPOINTS.map(w=>({label:w.title, value: byWeekMap[w.title]||0}));
+    const contribMap = {};
+    body.forEach(r=>{ const n = r[iName]||'Unknown'; contribMap[n]=(contribMap[n]||0)+1; });
+    const topContributors = Object.entries(contribMap).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([label,value])=>({label,value}));
+    renderDashboard({byWeek, topContributors, recent}, true);
+  } catch(e){
+    console.warn('Live sheet fetch failed, falling back to sample data', e);
+    renderDashboard(SAMPLE, false);
+  }
+}
+
+loadLiveData();
+</script>
+</body>
+</html>
