@@ -1304,11 +1304,11 @@ function jumpToSubmit(topic, week){
 <script>
 // ---- Config: fill these in once the master Google Form + Sheet exist ----
 const FORM_CONFIG = {
-  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc51Y4M8mSK1l6QWM4NJcs4G0GGGQk6vI46I_4eEWGOmvh1JQ/viewform",
-  topicEntryId: "entry.210736890",
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfyFrymJWZ2ANjJemVUbJIiaplvSynUrKkvsVhG1RLqHeCGew/viewform",
+  topicEntryId: "entry.1211866587",
   topicValues: {}         // map of topic string -> exact option value in the live form (if different)
 };
-let LIVE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ9vkU-xZxec1fcVFdnCL1rVa2P3bRnnd2RnJFDrYfTHrTUNcyuB6KUj4zkjUAw_4lp78MgWmTFCb8Q/pub?gid=1632890242&single=true&output=csv";
+let LIVE_CSV_URL = null; // spreadsheet moved to a new file (v2, flat form) — set again once its "Dashboard Data" sheet is published to web
 
 // The live form's dropdown choices are labeled "[Week Title] Topic" — reconstruct
 // that exact label so prefill lands on the right branch. topicValues can override
@@ -1354,14 +1354,15 @@ const UNIQUE_FORM_TOPICS = Array.from(
     if(url){
       holder.innerHTML = `<div class="form-placeholder">
         <div class="big">📝</div>
-        <p><strong>Fields for "${esc(topic)}"</strong></p>
+        <p><strong>Cover these in your reflection for "${esc(topic)}":</strong></p>
         <ul class="list" style="text-align:left;display:inline-block;margin-top:.6rem">${(entry?.fields||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+        <p style="margin-top:.4rem;color:var(--muted);font-size:.82rem">The form itself just asks for your email, this topic, an optional link, and one open reflection — the points above are what to fold into that reflection.</p>
         <p style="margin-top:1.2rem"><a href="${url}" target="_blank" rel="noopener" style="display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:.6rem 1.2rem;border-radius:999px;font-size:.9rem">Open the form ↗</a></p>
       </div>`;
     } else {
       holder.innerHTML = `<div class="form-placeholder">
         <div class="big">📝</div>
-        <p><strong>Form fields for this topic</strong></p>
+        <p><strong>Cover these in your reflection for "${esc(topic)}":</strong></p>
         <ul class="list" style="text-align:left;display:inline-block;margin-top:.6rem">${(entry?.fields||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
         <p style="margin-top:1rem;color:var(--muted);font-size:.82rem">The live link appears here automatically once the master form is connected.</p>
       </div>`;
